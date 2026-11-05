@@ -1,0 +1,14 @@
+---
+title: CloudShield
+order: 5
+thesis: Audit events into explainable cloud detections.
+category: Cloud security detections
+stack: [Python, GCP audit logs, Kubernetes audit logs]
+pipeline: [Audit event, Normalize, Rule, Finding, Evaluation]
+signature: stream
+repo: https://github.com/ckvishwa/Cloudshield
+---
+
+## The system
+
+CloudShield evaluates GCP IAM and Kubernetes audit events against documented detection rules. Its public repository includes the rules, test corpus, and evaluation code. [Review the implementation](https://github.com/ckvishwa/Cloudshield).

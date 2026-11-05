@@ -39,6 +39,7 @@ const lab = await getCollection('lab');
     {records.map(({ w, metrics }, i) => (
       <SystemRecord index={i + 1} slug={w.id} title={w.data.title} category={w.data.category} pipeline={w.data.pipeline} metrics={metrics} signature={w.data.signature} sampleHash={w.data.sample?.sha256} />
     ))}
+    <p class="mono muted">Contact: <a href="mailto:vishvatejack@gmail.com">vishvatejack@gmail.com</a> · <a href="/resume.pdf">Resume (PDF)</a></p>
   </section>
 
   <!-- T3: the one inverted block on this page. It is the first principle, so it is not repeated in the list below. -->

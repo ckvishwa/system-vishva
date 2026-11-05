@@ -1,34 +1,6 @@
 # ARD D-10 — evidence ledger
 # evidenceKind (ADR-0015): public | self-hosted | on-request. measuredOn is left out wherever no date was supplied.
 
-- id: rexi-tests
-  label: Automated tests
-  value: 1020
-  display: "1,020"
-  project: rexi
-  evidence: null
-  evidenceKind: on-request
-  evidenceNote: "Last verified 1,020 passed on the private repo. The full suite is being re-captured; output available on request."
-
-- id: rexi-pricing-parity
-  label: Pricing parity cases
-  value: 50
-  display: "50/50"
-  project: rexi
-  evidence: "/evidence/rexi/pricing-parity-summary.txt"
-  evidenceKind: self-hosted
-  evidenceNote: "Pricing parity run: 50 passed in 0.20s. Aggregate result only; Lakewood source remains private."
-  measuredOn: "2026-10-05"
-
-- id: rexi-golden-evals
-  label: Golden evals (baseline set)
-  value: 71
-  display: "71 baseline"
-  project: rexi
-  evidence: null
-  evidenceKind: on-request
-  evidenceNote: "Historical golden-corpus baseline. No fresh execution captured; available on request."
-
 - id: maltrace-api-calls
   label: API calls, WannaCry sample
   value: 94958
