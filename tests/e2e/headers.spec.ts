@@ -93,7 +93,7 @@ test('the whole site runs under the policy with zero violations: hero, transitio
   await page.keyboard.press('/');
   await page.getByRole('textbox').fill('cat claims');
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('log')).toContainText('rexi-tests'); // fetch('/terminal.json') allowed by connect-src
+  await expect(page.getByRole('log')).toContainText('maltrace-api-calls'); // fetch('/terminal.json') allowed by connect-src
   await page.keyboard.press('Escape');
   await page.goto('/status/');
   await expect(page.locator('[data-render-panel] .cell-value').first()).toHaveText('A');

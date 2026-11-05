@@ -78,7 +78,7 @@ test('every output comes from real data: cat claims, status, ls, whoami, lab', a
   // the terminal reads the ledger: unverified is red, on-request is info, never red
   await expect(log(page).locator('.t-risk', { hasText: 'UNVERIFIED' })).toHaveCount(ledger.filter((c) => !c.evidence && c.evidenceKind !== 'on-request').length);
   await expect(log(page).locator('.t-info', { hasText: 'ON REQUEST' })).toHaveCount(ledger.filter((c) => !c.evidence && c.evidenceKind === 'on-request').length);
-  await expect(log(page)).toContainText('rexi-tests');
+  await expect(log(page)).toContainText('maltrace-api-calls');
   await type(page, 'status');
   await expect(log(page)).toContainText('gate');
   await expect(log(page)).toContainText('/status/');
