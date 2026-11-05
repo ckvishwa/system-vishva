@@ -40,6 +40,6 @@ test('/about is a structured fact block from profile.yaml and /contact lists ema
   await page.goto('/about/');
   await expect(page.locator('dl.facts dt')).toHaveText(['Education', 'Education', 'Certification', 'Experience', 'Location', 'Seeking']);
   await page.goto('/contact/');
-  await expect(page.getByRole('link', { name: /ckvishwateja@gmail.com/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /vishvatejack@gmail.com/ })).toBeVisible();
   await expect(page.getByRole('link', { name: /LinkedIn/ })).toHaveAttribute('href', 'https://linkedin.com/in/vishvack');
 });

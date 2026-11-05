@@ -138,17 +138,14 @@ test('every page other than the homepage hero idles at 0 frames', async ({ page 
   }
 });
 
-test('public case-study metrics say "evidence pending" in the muted colour, not red', async ({ page }) => {
+test('public case-study metrics show verified evidence and no private Rexi metrics', async ({ page }) => {
   await page.goto('/work/rexi/');
+  await expect(page.locator('.metric .chip')).toHaveCount(0);
+  await page.goto('/work/maltrace/');
   const chips = page.locator('.metric .chip');
-  await expect(chips.first()).toHaveText('available on request');
-  const colours = await chips.evaluateAll((els) => els.filter((e) => e.textContent !== 'VERIFIED').map((e) => getComputedStyle(e).color));
-  const muted = await page.evaluate(() => { const t = document.createElement('i'); t.style.color = 'var(--c-muted)'; document.body.append(t); const c = getComputedStyle(t).color; t.remove(); return c; });
-  const risk = await page.evaluate(() => { const t = document.createElement('i'); t.style.color = 'var(--c-risk)'; document.body.append(t); const c = getComputedStyle(t).color; t.remove(); return c; });
-  colours.forEach((c) => { expect(c).toBe(muted); expect(c).not.toBe(risk); });
-  // red stays where it is diagnostic
+  await expect(chips.first()).toHaveText('VERIFIED');
+  await expect(page.locator('.metric .chip', { hasText: 'available on request' })).toHaveCount(0);
   await page.goto('/status/');
-  // on-request is information (--c-info), never red; no claim here is unverified
-  await expect(page.locator('section[aria-labelledby="claims-h"] .info').first()).toHaveText('ON REQUEST');
+  await expect(page.locator('section[aria-labelledby="claims-h"] .info')).toHaveCount(0);
   await expect(page.locator('section[aria-labelledby="claims-h"] .risk')).toHaveCount(0);
 });
