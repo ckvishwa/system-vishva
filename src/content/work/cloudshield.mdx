@@ -5,10 +5,21 @@ thesis: Audit events into explainable cloud detections.
 category: Cloud security detections
 stack: [Python, GCP audit logs, Kubernetes audit logs]
 pipeline: [Audit event, Normalize, Rule, Finding, Evaluation]
+claimIds: [cloudshield-rules, cloudshield-events, cloudshield-tests]
 signature: stream
 repo: https://github.com/ckvishwa/Cloudshield
 ---
 
 ## The system
 
-CloudShield evaluates GCP IAM and Kubernetes audit events against documented detection rules. Its public repository includes the rules, test corpus, and evaluation code. [Review the implementation](https://github.com/ckvishwa/Cloudshield).
+CloudShield turns GCP IAM and Kubernetes audit events into one common shape, runs detection rules written as YAML
+against them, and scores the findings against labelled events. A rule change that breaks a detection fails the build.
+
+## Hostile input
+
+Audit logs can carry attacker-influenced data. Files that are oversized, too deeply nested or malformed are rejected
+with a handled error, never partly processed in silence.
+
+## The limits
+
+Everything runs offline. The rules have not been validated against a live GCP or Kubernetes environment.

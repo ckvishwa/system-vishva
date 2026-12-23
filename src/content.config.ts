@@ -45,6 +45,7 @@ const work = defineCollection({
     teardown: z.boolean().optional(), // scroll-driven teardown (components/case/Teardown.astro); needs the artifacts in work/<slug>/
     demo: z.enum(['release-gate']).optional(), // an interactive island shown under the story
     repo: z.url().optional(),
+    writeup: z.url().optional(), // a published article about the project
     draft: z.boolean().default(false),
   }),
 });
@@ -57,6 +58,7 @@ const lab = defineCollection({
     status: z.enum(['active', 'complete', 'paused', 'research']),
     stage: z.string(),
     stack: z.array(z.string()),
+    repo: z.url().optional(),
     lastTouched: z.coerce.date(),    // ARD L-11: auto-shows DORMANT after 90 days
   }),
 });

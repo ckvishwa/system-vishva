@@ -1,15 +1,28 @@
 ---
 title: QualityMesh
 order: 3
-thesis: Can this build ship?
-category: Release assurance infrastructure
-stack: [CI/CD, Policy, Evidence binding]
-pipeline: [Artifact, Evidence, Policy, Decision]
+thesis: Missing evidence is never a pass.
+category: Release evidence validation
+stack: [Python, Pydantic v2, JUnit XML, pytest, GitHub Actions]
+pipeline: [Contract, Evidence, Binding, Completeness, Verdict]
+claimIds: [qualitymesh-tests, qualitymesh-coverage]
 signature: stamp
 demo: release-gate
+repo: https://github.com/ckvishwa/QualityMesh
 ---
 
-## The decision
+## The evidence
 
-An artifact is bound to its evidence, the evidence is judged by policy, and the result is a decision.
-A check with no evidence counts the same as a failing one.
+A release contract says what must be proven. QualityMesh validates the evidence, checks that it belongs to that
+release, and reports whether anything is missing or mismatched. Evidence that is absent counts the same as evidence
+that failed.
+
+## The commit check
+
+Its automation harness runs the secret scanner itself, then compares the bytes Git is about to commit with the bytes
+that were scanned. If they differ, the task is blocked.
+
+## The limits
+
+QualityMesh does not make the deployment decision. The policy evaluator that would weigh the evidence is planned and
+does not exist yet, and JUnit XML is the only evidence format it reads today.

@@ -1,10 +1,11 @@
-# The facts shown on /about and printed by the terminal's `whoami`. One source, so they cannot disagree.
+# The facts shown on /about and /plain and printed by the terminal's `whoami`. One source, so they cannot disagree.
 # Add facts here only when they are true. Each is a labelled row; /about renders them as a definition list.
 name: Vishva Teja Chikoti
 facts:
+  - { label: Experience, value: "Security Analyst, PROCAREER Inc., remote (Apr 2026 to present): alert investigation and detection tuning with Microsoft Sentinel (KQL), Defender and Entra ID" }
+  - { label: Experience, value: "Programmer Analyst, Cognizant, Hyderabad (Jan 2022 to Jul 2023): QA automation with Selenium (Java), Playwright and Python API tests, then security testing with Burp Suite and OWASP ZAP" }
   - { label: Education, value: "M.S. Cybersecurity & Networks, University of New Haven (2025)" }
-  - { label: Education, value: "B.Tech, Computer Science" }
-  - { label: Certification, value: "CompTIA Security+" }
-  - { label: Experience, value: "Programmer Analyst, Cognizant: QA / quality engineering, security operations and vulnerability analysis" }
+  - { label: Education, value: "B.Tech, Computer Science (2022)" }
+  - { label: Certification, value: "CompTIA Security+ (Oct 2026)" }
   - { label: Location, value: "New Haven, CT" }
-  - { label: Seeking, value: "SOC Analyst, Detection Engineer" }
+  - { label: Seeking, value: "SOC / Security Analyst, Detection Engineer, Threat Analyst, SDET / QA Automation" }

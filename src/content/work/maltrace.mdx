@@ -5,8 +5,10 @@ thesis: Classify malware by what it does, then show why.
 category: Behavioural malware intelligence
 stack: [Python, Sandbox, scikit-learn, SHAP, MITRE ATT&CK]
 pipeline: [Hash, Sandbox, API calls, Features, Random forest, SHAP, ATT&CK]
-claimIds: [maltrace-api-calls, maltrace-features, maltrace-confidence]
+claimIds: [maltrace-holdout-f1, maltrace-benign-fp, maltrace-features, maltrace-api-calls, maltrace-confidence]
 signature: hash
+repo: https://github.com/ckvishwa/Maltrace
+writeup: https://medium.com/@vishvatejack/building-maltrace-a-behavioral-malware-analysis-pipeline-with-explainable-ai-4b34db31ad21
 teardown: true
 sample:
   file: wannacry.exe
@@ -20,5 +22,15 @@ sample:
 
 A sample is hashed, detonated, traced, reduced to behavioural features, scored, and explained
 feature by feature, then mapped to ATT&CK techniques.
+
+## The test that matters
+
+A random split puts samples of the same family on both sides, so it rewards memorising. MalTrace is scored on
+families it has never seen, and separately on ordinary Windows tools that behave suspiciously.
+
+## The limits
+
+This is a research lab: one sandbox, Windows executables only, and no validation over time. The ATT&CK mapping is
+inferred from sandbox signatures, not confirmed by an analyst for every sample.
 
 {/* Phase 1: storyboard in docs/storyboards/maltrace.md */}

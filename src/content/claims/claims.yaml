@@ -50,3 +50,93 @@
   evidenceKind: public
   evidenceNote: "The README's 'Static PE Features (8)' section. Part of the 54 engineered features."
   measuredOn: "2026-06-08"
+
+- id: maltrace-holdout-f1
+  label: F1 on held-out families
+  value: 0.975
+  display: "0.975"
+  project: maltrace
+  evidence: "https://github.com/ckvishwa/Maltrace/blob/a78abb4940d6f525e3c05dde31ee462bf251d8f9/docs/family_holdout_results.json"
+  evidenceKind: public
+  evidenceNote: "Family-held-out cross-validation: 5 folds over 64 malware families, each fold scored on families absent from training. Mean F1 0.975, standard deviation 0.008. 234 samples in one research sandbox, not production detection performance."
+
+- id: maltrace-benign-fp
+  label: False positives, benign tools
+  value: 0
+  display: "0/75"
+  project: maltrace
+  evidence: "https://github.com/ckvishwa/Maltrace/blob/a78abb4940d6f525e3c05dde31ee462bf251d8f9/docs/benign_torture_results.json"
+  evidenceKind: public
+  evidenceNote: "A separate benign test, not part of the cross-validation: 75 Windows system, admin, developer and security tools, none classified as malware."
+
+- id: qualitymesh-tests
+  label: Tests passing
+  value: 580
+  display: "580"
+  project: qualitymesh
+  evidence: "https://github.com/ckvishwa/QualityMesh/blob/46fad64efeffc440837ac7649d051c5e48f78176/README.md#L276-L278"
+  evidenceKind: public
+  evidenceNote: "Whole repository on hosted CI: 167 tests for the release-evidence engine and 413 for the automation harness."
+
+- id: qualitymesh-coverage
+  label: Evidence engine coverage
+  value: 99.49
+  display: "99.49%"
+  project: qualitymesh
+  evidence: "https://github.com/ckvishwa/QualityMesh/blob/46fad64efeffc440837ac7649d051c5e48f78176/README.md#L279"
+  evidenceKind: public
+  evidenceNote: "Branch-aware coverage of src/qualitymesh, the release-evidence engine only. It does not cover the automation harness."
+
+- id: soc-lab-detections
+  label: Splunk detections
+  value: 8
+  display: "8"
+  project: soc-lab
+  evidence: "https://github.com/ckvishwa/soc-analyst-portfolio/tree/b65f38900b6163bd1ef9d56240d67b400a9d7188/detections"
+  evidenceKind: public
+  evidenceNote: "DET-001 to DET-008: committed SPL files, each written against events the lab generated."
+
+- id: soc-lab-reports
+  label: Investigation reports
+  value: 6
+  display: "6"
+  project: soc-lab
+  evidence: "https://github.com/ckvishwa/soc-analyst-portfolio/tree/b65f38900b6163bd1ef9d56240d67b400a9d7188/investigation-reports"
+  evidenceKind: public
+  evidenceNote: "Six investigation reports written from the lab detections. The template file in the folder is not counted."
+
+- id: soc-lab-standalone
+  label: Standalone attack labs
+  value: 6
+  display: "6"
+  project: soc-lab
+  evidence: "https://github.com/ckvishwa/soc-analyst-portfolio/tree/b65f38900b6163bd1ef9d56240d67b400a9d7188/labs"
+  evidenceKind: public
+  evidenceNote: "Single-host labs, in addition to the eight Active Directory attack simulations."
+
+- id: cloudshield-rules
+  label: Detection rules
+  value: 8
+  display: "8"
+  project: cloudshield
+  evidence: "https://github.com/ckvishwa/Cloudshield/tree/e927b39800076e61a9305aa11f0c730446d7a59b/rules"
+  evidenceKind: public
+  evidenceNote: "YAML rules: three for GCP IAM and five for Kubernetes audit events."
+
+- id: cloudshield-tests
+  label: Tests passing
+  value: 684
+  display: "684"
+  project: cloudshield
+  evidence: "https://github.com/ckvishwa/Cloudshield/blob/e927b39800076e61a9305aa11f0c730446d7a59b/README.md#L282"
+  evidenceKind: public
+  evidenceNote: "Hosted CI on Python 3.11 and 3.12."
+
+- id: cloudshield-events
+  label: Labelled audit events
+  value: 155
+  display: "155"
+  project: cloudshield
+  evidence: "https://github.com/ckvishwa/Cloudshield/tree/e927b39800076e61a9305aa11f0c730446d7a59b/datasets"
+  evidenceKind: public
+  evidenceNote: "A regression corpus written alongside the rules, mostly synthetic. No live GCP or GKE validation."
