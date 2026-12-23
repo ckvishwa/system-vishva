@@ -1,0 +1,102 @@
+% ================== ATS RESUME TEMPLATE (career-ops standard) ================== %
+% Single column, real text, no icons, no tables/columns, dates via \hfill.
+% Public website version: general, no phone number, no employer figures or incident details.
+\documentclass[10pt, letterpaper]{article}
+\usepackage[top=0.5cm, bottom=0.45cm, left=1.2cm, right=1.2cm]{geometry}
+\usepackage{titlesec}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0,79,144}
+\usepackage{enumitem}
+\usepackage{changepage}
+\usepackage{iftex}
+\ifPDFTeX
+  \input{glyphtounicode}
+  \pdfgentounicode=1          % makes extracted text clean for ATS parsers
+  \usepackage[utf8]{inputenc}
+  \IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{}
+\fi
+\usepackage[colorlinks=true, urlcolor=primaryColor, pdfauthor={Vishva Teja Chikoti}]{hyperref}
+
+\pagestyle{empty}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=3em
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\titleformat{\section}{\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titlespacing{\section}{-1pt}{0.14cm}{0.08cm}
+\renewcommand\labelitemi{$\bullet$}
+
+\newenvironment{highlights}{\begin{itemize}[topsep=0.04cm, parsep=0.03cm, partopsep=0pt, itemsep=0pt, leftmargin=0.42cm]}{\end{itemize}}
+\newcommand{\entry}[3]{\textbf{#1}\hfill\textit{#2}\par\ifx&#3&\else\textit{#3}\par\fi}
+\newcommand{\project}[5]{\textbf{#1}\hfill\textit{#2}\par{\small #3\ifx&#4&\else\ $|$\ \href{#5}{#4}\fi}\par}
+
+\hypersetup{pdftitle={Vishva Teja Chikoti - Resume}}
+\begin{document}
+\begin{center}
+{\fontsize{22pt}{24pt}\selectfont\textbf{Vishva Teja Chikoti}}\\[3pt]
+\small USA \,$|$\, \href{mailto:vishvatejack@gmail.com}{vishvatejack@gmail.com} \,$|$\, \href{https://www.linkedin.com/in/vishvack}{linkedin.com/in/vishvack} \,$|$\, \href{https://github.com/ckvishwa}{github.com/ckvishwa}
+\end{center}
+
+\section{Professional Summary}
+Security Analyst with a QA automation background. Investigates endpoint, email and identity alerts in \textbf{Microsoft Sentinel (SIEM)} and \textbf{Microsoft Defender}, and builds detections and test automation in personal projects. \textbf{CompTIA Security+}; \textbf{M.S. Cybersecurity \& Networks}.
+
+\section{Experience}
+\entry{Security Analyst}{Apr 2026 -- Present}{PROCAREER Inc. \,$|$\, Remote}
+\begin{highlights}
+\item Investigate escalated identity, email and endpoint alerts with \textbf{Microsoft Sentinel} and \textbf{KQL}, Microsoft Defender, \textbf{Microsoft Entra ID} and Exchange Online.
+\item Tune behavioral detections mapped to \textbf{MITRE ATT\&CK} techniques to reduce false positives.
+\item Practice \textbf{threat hunting} in sandbox environments for internal security projects.
+\item Use \textbf{Nessus} for vulnerability scanning.
+\end{highlights}
+\vspace{2pt}
+\entry{QA Automation / Security Analyst (Programmer Analyst)}{Jan 2022 -- Jul 2023}{Cognizant Technology Solutions \,$|$\, Hyderabad, India}
+\begin{highlights}
+\item Automated regression suites in \textbf{Selenium (Java)} and \textbf{Playwright} for airline and travel booking platforms, on a QA team covering \textbf{15+ applications}.
+\item Wrote \textbf{Python} API tests and validated services and data with Postman and \textbf{SQL}; supported UAT.
+\item Ran automated suites in CI pipelines with \textbf{Jenkins} and \textbf{GitHub Actions}.
+\item Moved to security testing in October 2022: triaged \textbf{OWASP ZAP} findings to separate false positives from real issues, and found an \textbf{IDOR} vulnerability with \textbf{Burp Suite}, then verified the server-side fix.
+\end{highlights}
+
+\section{Projects}
+\project{Enterprise SOC Detection Lab}{Personal project}{Splunk, SPL, Sysmon, Active Directory, Kali Linux}{github.com/ckvishwa/soc-analyst-portfolio}{https://github.com/ckvishwa/soc-analyst-portfolio}
+\begin{highlights}
+\item Built a \textbf{3-VM} Active Directory lab and analyzed \textbf{8,000+} Windows and Sysmon events from controlled attack simulations.
+\item Wrote \textbf{8 Splunk detections} and \textbf{6 investigation reports}; tuned a PowerShell detection that first matched Splunk's own forwarder.
+\end{highlights}
+\vspace{2pt}
+\project{MalTrace: Behavioral Malware Classification}{Personal project}{Python, CAPEv2, Random Forest, SHAP, MITRE ATT\&CK}{github.com/ckvishwa/Maltrace}{https://github.com/ckvishwa/Maltrace}
+\begin{highlights}
+\item Scored \textbf{F1 0.975 $\pm$ 0.008} in family-held-out cross-validation across 64 malware families, using 54 behavioral and PE features.
+\item Recorded \textbf{0 false positives on 75} benign Windows tools in a separate test; each verdict is explained with SHAP.
+\end{highlights}
+\vspace{2pt}
+\project{QualityMesh: Release Evidence Validation}{Personal project}{Python, Pydantic v2, pytest, GitHub Actions}{github.com/ckvishwa/QualityMesh}{https://github.com/ckvishwa/QualityMesh}
+\begin{highlights}
+\item Built an engine that validates release evidence and reports anything missing or mismatched as a non-success; \textbf{167 tests, 99.49\% coverage} on the engine.
+\end{highlights}
+\vspace{2pt}
+\project{CloudShield: Cloud Audit-Log Detections}{Personal project}{Python, GCP IAM and Kubernetes audit logs}{github.com/ckvishwa/Cloudshield}{https://github.com/ckvishwa/Cloudshield}
+\begin{highlights}
+\item Wrote \textbf{8 YAML detection rules} and tested them offline against 155 labelled events, mostly synthetic.
+\end{highlights}
+\vspace{2pt}
+\project{FulfillX: Java Services for Concurrency Testing}{Personal project}{Java 21, Spring Boot, PostgreSQL, Testcontainers}{github.com/ckvishwa/fulfillx-enterprise-quality-platform}{https://github.com/ckvishwa/fulfillx-enterprise-quality-platform}
+\begin{highlights}
+\item Proved with integration tests against real PostgreSQL that concurrent reservations never oversell stock.
+\end{highlights}
+
+\section{Technical Skills}
+\begin{highlights}
+\item \textbf{Security operations:} Microsoft Sentinel, KQL, Microsoft Defender, Entra ID, Exchange Online, Nessus, MITRE ATT\&CK; Splunk, SPL and Sysmon (lab)
+\item \textbf{Application security:} Burp Suite, OWASP ZAP
+\item \textbf{Test automation:} Selenium (Java), Playwright, pytest, JUnit, Testcontainers, Postman, Jenkins, GitHub Actions
+\item \textbf{Programming:} Python, Java, SQL
+\item \textbf{Malware analysis (project and coursework):} CAPEv2, SHAP, Ghidra, OpenEDR
+\end{highlights}
+
+\section{Education and Certifications}
+\entry{M.S. Cybersecurity \& Networks, University of New Haven, New Haven, CT}{2025}{}
+\entry{B.Tech Computer Science, Malla Reddy College of Engineering \& Technology, India}{2022}{}
+\entry{CompTIA Security+}{Oct 2026}{}
+\end{document}
