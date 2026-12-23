@@ -140,3 +140,12 @@
   evidence: "https://github.com/ckvishwa/Cloudshield/tree/e927b39800076e61a9305aa11f0c730446d7a59b/datasets"
   evidenceKind: public
   evidenceNote: "A regression corpus written alongside the rules, mostly synthetic. No live GCP or GKE validation."
+
+- id: soc-lab-techniques
+  label: ATT&CK techniques
+  value: 19
+  display: "19"
+  project: soc-lab
+  evidence: "https://github.com/ckvishwa/soc-analyst-portfolio/blob/b65f38900b6163bd1ef9d56240d67b400a9d7188/README.md#L257-L272"
+  evidenceKind: public
+  evidenceNote: "Distinct techniques mapped across the eight Active Directory detections and the six standalone labs. One of them, T1078, is marked partial: explicit credential use was observed, adversary abuse was not confirmed."
