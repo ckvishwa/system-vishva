@@ -52,6 +52,11 @@ This writes `public/glyph/glyph-portrait.{json,css,txt}` — commit those three 
 reads the JSON at build time and renders the grid as real markup (one `<span>` per cell); if the files are absent, the
 layer renders nothing rather than a placeholder. `.txt` is a plain-text preview to eyeball the result before committing it.
 
+## Public resume
+
+`public/resume.pdf` is built from `docs/resume/resume.tex` (`pdflatex resume.tex`, then copy the PDF). This version is for a public
+page: it leaves out the phone number, employer figures and incident details.
+
 ## How the gate works
 
 `npm run gate` is the only command a deployment builds with (`vercel.json` sets it as the build command, and CI runs it too):
@@ -106,12 +111,12 @@ The full architecture record is [docs/ARD.md](docs/ARD.md); scroll storyboards a
 - [x] Phase 1.5: layers, cells, `/status`, telemetry strip, command terminal
 - [x] Phase 1.6: scroll story without GSAP, strict CSP and security headers, Vercel config
 - [x] Phase 2: proof layer (MalTrace hash transition, evidence drawer, QualityMesh release-gate demo, OG images)
-- [ ] Evidence for every claim: public link, self-hosted file or declared on-request (the gate blocks on unverified)
-- [ ] Re-capture full Rexi suite and switch rexi-tests to self-hosted
-- [ ] MalTrace README: its CLI example block (lines 250-251 and 281-282) shows 94.2% while the prose and the committed SHAP JSON say 95%; make the example match
+- [x] Evidence for every claim: public link, self-hosted file or declared on-request (the gate blocks on unverified)
+- [ ] Re-capture the full Rexi suite before any Rexi number returns to the ledger
+- [x] MalTrace README: the CLI example no longer disagrees with the committed SHAP JSON
 - [ ] Real domain: set `SITE_URL` (or connect Vercel, which provides `VERCEL_PROJECT_PRODUCTION_URL`); until then canonical and OG URLs are left out
 - [ ] About page: your two paragraphs on how you think about AI systems, security and reliability (nothing is shown until they exist)
 - [ ] Rexi beat 5 captures (`src/content/work/rexi/README.md`); the section is hidden until `captures.yaml` exists
-- [ ] Real `lastTouched` dates for the two lab entries (the TODO comments in `src/content/lab/*.md`)
+- [x] Real `lastTouched` dates for the lab entries, taken from each repository's last commit
 - [ ] Hand tests on a real Android phone and iPhone
 - [ ] On first Vercel deploy, open /logs and confirm real commits show

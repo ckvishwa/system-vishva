@@ -11,3 +11,5 @@ ui-ux-pro-max-skill/
 .env.*
 .lighthouseci/
 public/og/*.png
+# Source photo for the glyph portrait: private, carries camera metadata. Only the generated glyphs are published.
+scripts/photo.*
