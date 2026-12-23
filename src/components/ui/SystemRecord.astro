@@ -8,7 +8,7 @@ const { index, slug, title, category, pipeline, metrics, signature, sampleHash }
   <span class="idx mono muted">{String(index).padStart(2, '0')}</span>
   <span class="title h1" data-vt={`title-${slug}`} data-sig-title>{title}</span>
   <span class="cat">{category}</span>
-  <span class="metrics mono">{metrics.join('   ')}</span>
+  <span class="metrics mono">{metrics.join(' · ')}</span>
   <ol class="pipe mono" aria-label={`${title} pipeline`}>
     {pipeline.map((p) => <li>{p}</li>)}
   </ol>

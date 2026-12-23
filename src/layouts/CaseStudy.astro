@@ -17,6 +17,12 @@ const claims = d.claimIds.length ? await getEntries(d.claimIds.map((id: string) 
       <p class="mono muted" data-scroll-depth="0.5">{d.category}</p>
       <h1 class="display" data-fx="decrypt" data-vt={`title-${entry.id}`} data-sig-title>{d.title}</h1>
       <p class="h2 thesis" data-fx="redact">{d.thesis}</p>
+      {(d.repo || d.writeup) && (
+        <p class="mono links">
+          {d.repo && <a href={d.repo} rel="noopener">Source on GitHub</a>}
+          {d.writeup && <a href={d.writeup} rel="noopener">Article on Medium</a>}
+        </p>
+      )}
       {d.sample && <p class="mono muted" data-sig-hash-target>sample sha-256 {hashLabel(d.sample.sha256)}</p>}
     </header>
 
@@ -50,6 +56,7 @@ const claims = d.claimIds.length ? await getEntries(d.claimIds.map((id: string) 
   .case-head { width: 60%; max-width: none; margin-inline: 0; padding-block: var(--s-9) var(--s-7); display: grid; gap: var(--s-4); }
   @media (max-width: 720px) { .case-head { width: 100%; } }
   .thesis { max-width: 22ch; color: var(--c-muted); }
+  .links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
   /* One ruled block: a 4px rule opens it, 1px rules between rows (ADR-0013). */
   .sample { display: grid; gap: var(--s-3); padding-block: var(--s-6); }
   .sample dl { margin: 0; border-top: 4px solid var(--c-text); font-size: var(--t-xs); }

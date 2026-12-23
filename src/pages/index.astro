@@ -12,7 +12,7 @@ import { shownStatus } from '../content/lab-status';
 const work = (await getCollection('work', (w) => !w.data.draft)).sort((a, b) => a.data.order - b.data.order);
 const records = await Promise.all(work.map(async (w) => {
   const cs = w.data.claimIds.length ? await getEntries(w.data.claimIds.slice(0, 3).map((id) => ({ collection: 'claims' as const, id }))) : [];
-  return { w, metrics: cs.filter(Boolean).map((c) => `${c!.data.display} ${c!.data.label.toLowerCase()}`) };
+  return { w, metrics: cs.filter(Boolean).map((c) => `${c!.data.display} ${c!.data.label}`) };
 }));
 const principles = parse(principlesRaw) as string[];
 const lab = await getCollection('lab');

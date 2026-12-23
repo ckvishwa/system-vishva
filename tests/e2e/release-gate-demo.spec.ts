@@ -4,7 +4,7 @@ import { instrument } from './helpers';
 test('QualityMesh is labelled as simulated, links the real gate, and decides with the shared rule', async ({ page }) => {
   await page.goto('/work/qualitymesh/');
   const demo = page.locator('[data-release-gate]');
-  await expect(demo).toContainText('Simulated inputs. The real gate for this site is on /status.');
+  await expect(demo).toContainText('A demo of the fail-closed rule with simulated inputs. It is not QualityMesh itself. The real gate for this site is on /status.');
   await expect(demo.getByRole('link', { name: '/status' })).toHaveAttribute('href', '/status/');
 
   const decision = demo.locator('[data-decision]');
